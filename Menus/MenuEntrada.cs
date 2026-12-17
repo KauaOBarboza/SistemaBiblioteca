@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace SitemaBiblioteca.Menus;
+
+internal static class MenuEntrada
+{
+    public static void Executar()
+    {
+        //Simbolo da biblioteca
+        Console.WriteLine("\r\n  █▀▀▀▀█▄  ██  ██        ██  ██             ▄                              \r\n  █     █  ▄▄  ██ ▄▄▄    ██  ▄▄    ▄▄▄▄   ▄▄█▄▄    ▄▄▄▄     ▄▄▄▄   ▄▄▄▄▄   \r\n  █▄▄▄▄▀▀  ██  ██▀  ▀█▄  ██  ██  ▄█▀  ▀█▄  ██    ▄█▀  ██  ▄█▀  ▀   ▀   █▄  \r\n  █    ▀█  ██  ██    ██  ██  ██  █     ██  ██    █▄▄▄▄▄█  █        ▄▄▄▄██  \r\n  █     █▀ ██  ██    ██  ██  ██  █▄    ██  ██    █▄       █▄      █▀   ██  \r\n  █▄▄▄▄█▀  ██  █▀▀▄▄█▀   ██  ██   ▀█▄▄█▀    █▄▄   ▀█▄▄▄█   ▀█▄▄█  ▀█▄▄▀▀█  \r\n                                                                           ");
+        Console.WriteLine("Boas vindas a nossa biblioteca virtual!");
+        Console.WriteLine("\nDigite a numeração do que deseja fazer:");
+        Console.WriteLine("1 - Fazer login");
+        Console.WriteLine("2 - Fazer Cadastro");
+    }
+}
