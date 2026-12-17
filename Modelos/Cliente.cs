@@ -6,8 +6,8 @@ namespace SitemaBiblioteca.Modelos;
 
 internal class Cliente : Usuario
 {
-    public Cliente(string nome, string email, string senha, string telefone, string endereco, int id) : 
-        base(nome, email, senha, id)
+    public Cliente(string nome, string email, string senha, string telefone, string endereco) : 
+        base(nome, email, senha)
     {
         Telefone = telefone;
         Endereco = endereco;

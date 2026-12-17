@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SitemaBiblioteca.Servicos;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -12,7 +13,12 @@ internal static class MenuEntrada
         Console.WriteLine("\r\n  █▀▀▀▀█▄  ██  ██        ██  ██             ▄                              \r\n  █     █  ▄▄  ██ ▄▄▄    ██  ▄▄    ▄▄▄▄   ▄▄█▄▄    ▄▄▄▄     ▄▄▄▄   ▄▄▄▄▄   \r\n  █▄▄▄▄▀▀  ██  ██▀  ▀█▄  ██  ██  ▄█▀  ▀█▄  ██    ▄█▀  ██  ▄█▀  ▀   ▀   █▄  \r\n  █    ▀█  ██  ██    ██  ██  ██  █     ██  ██    █▄▄▄▄▄█  █        ▄▄▄▄██  \r\n  █     █▀ ██  ██    ██  ██  ██  █▄    ██  ██    █▄       █▄      █▀   ██  \r\n  █▄▄▄▄█▀  ██  █▀▀▄▄█▀   ██  ██   ▀█▄▄█▀    █▄▄   ▀█▄▄▄█   ▀█▄▄█  ▀█▄▄▀▀█  \r\n                                                                           ");
         Console.WriteLine("Boas vindas a nossa biblioteca virtual!");
         Console.WriteLine("\nDigite a numeração do que deseja fazer:");
-        Console.WriteLine("1 - Fazer login");
-        Console.WriteLine("2 - Fazer Cadastro");
+        Console.WriteLine("1 - Fazer Cadastro");
+        Console.WriteLine("2 - Fazer login");
+        string resposta = Console.ReadLine()!;
+        if(resposta == "1")
+        {
+            MenuCadastro.Executar();
+        }
     }
 }

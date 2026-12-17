@@ -1,5 +1,8 @@
 ﻿using SitemaBiblioteca.Modelos;
 using SitemaBiblioteca.Menus;
+using SitemaBiblioteca.Servicos;
+
+Biblioteca biblioteca = new();
 
 MenuEntrada.Executar();
 

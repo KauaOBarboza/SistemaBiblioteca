@@ -6,12 +6,11 @@ namespace SitemaBiblioteca.Modelos;
 
 internal class Usuario
 {
-    public Usuario(string nome, string email, string senha, int id)
+    public Usuario(string nome, string email, string senha)
     {
         Nome = nome;
         Email = email;
         Senha = senha;
-        Identificador = id;
         PossuiLivro = false;
     }
 

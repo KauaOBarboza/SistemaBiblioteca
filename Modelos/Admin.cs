@@ -6,7 +6,7 @@ namespace SitemaBiblioteca.Modelos;
 
 internal class Admin : Usuario
 {
-    public Admin(string nome, string email, string senha, int id) : base(nome, email, senha, id)
+    public Admin(string nome, string email, string senha) : base(nome, email, senha)
     {
     }
 }
