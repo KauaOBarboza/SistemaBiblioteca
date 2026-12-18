@@ -8,21 +8,25 @@ namespace SitemaBiblioteca.Menus;
 
 internal static class MenuCadastro
 {
-    public static void Executar()
+    public static void Executar(Biblioteca biblioteca)
     {
+        Console.Clear();
+        Console.WriteLine("--------------");
         Console.WriteLine("Fazer Cadastro");
-        Console.WriteLine("Insira seu Nome");
+        Console.WriteLine("--------------");
+        Console.WriteLine("\nPara comerçarmos insira o seu nome completo, por gentileza!");
         string nome = Console.ReadLine()!;
-        Console.WriteLine("Insira seu email");
+        Console.WriteLine("\nInsira seu email");
         string email = Console.ReadLine()!;
-        Console.WriteLine("Insira sua senha");
+        Console.WriteLine("\nInsira sua senha");
         string senha = Console.ReadLine()!;
-        Console.WriteLine("Insira seu telefone");
+        Console.WriteLine("\nInsira seu telefone");
         string telefone = Console.ReadLine()!;
-        Console.WriteLine("Insira seu endereço");
+        Console.WriteLine("\nInsira seu endereço");
         string endereco = Console.ReadLine()!;
         Cliente cliente = new(nome, email, senha, telefone, endereco);
         Autenticacao autenticacao = new();
-        autenticacao.FazerCadastro(cliente);
+        autenticacao.FazerCadastro(cliente, biblioteca);
+        
     }
 }

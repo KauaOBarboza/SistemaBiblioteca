@@ -1,4 +1,5 @@
-﻿using SitemaBiblioteca.Modelos;
+﻿using SitemaBiblioteca.Menus;
+using SitemaBiblioteca.Modelos;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,9 +8,45 @@ namespace SitemaBiblioteca.Servicos;
 
 internal class Autenticacao
 {
-    public void FazerCadastro(Usuario usuario)
+    public void FazerCadastro(Usuario usuario, Biblioteca biblioteca)
     {
-        
-        Console.WriteLine("cadastro feito com sucesso");
+        biblioteca.AdicionarUsuario(usuario);
+        Console.WriteLine("Cadastro feito com sucesso. Pressione qualquer tecla para continuar");
+        Console.ReadLine();
+        MenuEntrada.Executar(biblioteca);
+    }
+
+    public void FazerLogin(Biblioteca biblioteca, string email, string senha)
+    {
+        foreach(var usuario in biblioteca.LivroDoUsuario.Keys)
+        {
+            if(usuario.Email == email)
+            {
+                if(usuario.Senha == senha)
+                {
+                    Console.WriteLine("voce logou com sucesso");
+                    Thread.Sleep(4000);
+                    MenuEntrada.Executar(biblioteca);
+                }
+                else
+                {
+                    Console.WriteLine("Senha incorreta");
+                    Thread.Sleep(4000);
+                    MenuEntrada.Executar(biblioteca);
+                }
+            }
+            else if(usuario.Senha != senha)
+            {
+                Console.WriteLine("email e senha incorretos");
+                Thread.Sleep(4000);
+                MenuEntrada.Executar(biblioteca);
+            }
+            else
+            {
+                Console.WriteLine("email incorreto");
+                Thread.Sleep(4000);
+                MenuEntrada.Executar(biblioteca);
+            }
+        }
     }
 }

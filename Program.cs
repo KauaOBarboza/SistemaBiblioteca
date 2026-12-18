@@ -3,8 +3,10 @@ using SitemaBiblioteca.Menus;
 using SitemaBiblioteca.Servicos;
 
 Biblioteca biblioteca = new();
+biblioteca.AdicionarUsuario(new Admin("Admin", "admin@gmail.com", "adm123"));
+biblioteca.LivroDoUsuario.Add(new Admin("Admin", "odmin@gmail.com", "odm123"), null);
 
-MenuEntrada.Executar();
+MenuEntrada.Executar(biblioteca);
 
 //Livro l1 = new("Harry potter", "J.K Rolling", "Um jovem descobre que é bruxo", 1990, "Rocco");
 //Cliente c1 = new("Kauã", "email@gmail.com", "123", "11 1234-567", "Rua ficticia 123", 1);

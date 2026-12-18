@@ -7,8 +7,9 @@ namespace SitemaBiblioteca.Menus;
 
 internal static class MenuEntrada
 {
-    public static void Executar()
+    public static void Executar(Biblioteca biblioteca)
     {
+        Console.Clear();
         //Simbolo da biblioteca
         Console.WriteLine("\r\n  █▀▀▀▀█▄  ██  ██        ██  ██             ▄                              \r\n  █     █  ▄▄  ██ ▄▄▄    ██  ▄▄    ▄▄▄▄   ▄▄█▄▄    ▄▄▄▄     ▄▄▄▄   ▄▄▄▄▄   \r\n  █▄▄▄▄▀▀  ██  ██▀  ▀█▄  ██  ██  ▄█▀  ▀█▄  ██    ▄█▀  ██  ▄█▀  ▀   ▀   █▄  \r\n  █    ▀█  ██  ██    ██  ██  ██  █     ██  ██    █▄▄▄▄▄█  █        ▄▄▄▄██  \r\n  █     █▀ ██  ██    ██  ██  ██  █▄    ██  ██    █▄       █▄      █▀   ██  \r\n  █▄▄▄▄█▀  ██  █▀▀▄▄█▀   ██  ██   ▀█▄▄█▀    █▄▄   ▀█▄▄▄█   ▀█▄▄█  ▀█▄▄▀▀█  \r\n                                                                           ");
         Console.WriteLine("Boas vindas a nossa biblioteca virtual!");
@@ -16,9 +17,18 @@ internal static class MenuEntrada
         Console.WriteLine("1 - Fazer Cadastro");
         Console.WriteLine("2 - Fazer login");
         string resposta = Console.ReadLine()!;
-        if(resposta == "1")
+
+        switch (resposta)
         {
-            MenuCadastro.Executar();
+            case "1":
+                MenuCadastro.Executar(biblioteca);
+                break;
+            case "2":
+                MenuLogin.Executar(biblioteca);
+                break;
+            default:
+                Console.WriteLine("Escolha uma opção valida");
+                break;
         }
     }
 }
