@@ -24,7 +24,7 @@ internal static class MenuCadastro
         string telefone = Console.ReadLine()!;
         Console.WriteLine("\nInsira seu endereço");
         string endereco = Console.ReadLine()!;
-        Cliente cliente = new(nome, email, senha, telefone, endereco);
+        Cliente cliente = new(nome, email, senha, telefone, endereco, biblioteca);
         Autenticacao autenticacao = new();
         autenticacao.FazerCadastro(cliente, biblioteca);
         

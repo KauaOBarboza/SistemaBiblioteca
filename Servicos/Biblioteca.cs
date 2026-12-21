@@ -8,14 +8,20 @@ namespace SitemaBiblioteca.Servicos;
 internal class Biblioteca
 {
 
-    public Dictionary<Usuario, Livro> LivroDoUsuario { get; } = new()
-    {
-        { new Admin ("Admin", "admin@gmail.com", "adm123"), null }
-    };
+    public List<Livro> Livros = new();
+    public List<Usuario> Usuarios = new();
+    public List<Emprestimo> Emprestimos = new();
+    public Dictionary<Usuario, Livro> LivroDoUsuario { get; } = new();
+
 
     public void AdicionarUsuario(Usuario usuario)
     {
-        LivroDoUsuario.Add(usuario, null);
+        Usuarios.Add(usuario);
+    }
+
+    public void CadastrarLivro(Livro livro)
+    {
+        Livros.Add(livro);
     }
 
 }
