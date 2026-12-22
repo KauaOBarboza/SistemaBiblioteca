@@ -12,17 +12,23 @@ internal class Autenticacao
     {
         biblioteca.AdicionarUsuario(usuario);
         Console.WriteLine("Cadastro feito com sucesso. Pressione qualquer tecla para continuar");
+
+        foreach(var usuario1 in biblioteca.Usuarios)
+        {
+            Console.WriteLine($"Nome: {usuario1.Nome}");
+            Console.WriteLine($"ID: {usuario1.IdentificadorUsuario}");
+        }
         Console.ReadLine();
         MenuEntrada.Executar(biblioteca);
     }
 
     public void FazerLogin(Biblioteca biblioteca, string email, string senha)
     {
-        foreach(var usuario in biblioteca.LivroDoUsuario.Keys)
+        foreach (var usuario in biblioteca.Usuarios)
         {
-            if(usuario.Email == email)
+            if (usuario.Email == email)
             {
-                if(usuario.Senha == senha)
+                if (usuario.Senha == senha)
                 {
                     Console.WriteLine("voce logou com sucesso");
                     Thread.Sleep(4000);
@@ -35,7 +41,7 @@ internal class Autenticacao
                     MenuEntrada.Executar(biblioteca);
                 }
             }
-            else if(usuario.Senha != senha)
+            else if (usuario.Senha != senha)
             {
                 Console.WriteLine("email e senha incorretos");
                 Thread.Sleep(4000);

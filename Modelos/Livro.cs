@@ -16,7 +16,7 @@ internal class Livro
         AnoLancamento = anoLancamento;
         Editora = editora;
         Disponivel = true;
-        IdentificadorLivro = biblioteca.Livros.Count + 1;
+        IdentificadorLivro = biblioteca.LivrosDisponiveis.Count + 1;
 
     }
 

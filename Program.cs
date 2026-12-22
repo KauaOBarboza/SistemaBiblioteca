@@ -3,6 +3,7 @@ using SitemaBiblioteca.Menus;
 using SitemaBiblioteca.Servicos;
 
 Biblioteca biblioteca = new();
+MenuEntrada.Executar(biblioteca);
 
 
 //biblioteca.AdicionarUsuario(new Cliente("kaua", "ksdncj sd", "jhxs", "bdch", "hbdh", biblioteca));

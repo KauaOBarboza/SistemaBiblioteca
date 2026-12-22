@@ -7,15 +7,23 @@ namespace SitemaBiblioteca.Modelos;
 
 internal class Emprestimo
 {
-    public Emprestimo(Livro livro, Usuario usuario, Biblioteca biblioteca)
+    public Emprestimo(Livro livro, Usuario usuario, Biblioteca biblioteca, string dataEmprestimo)
     {
         Livro = livro;
         Usuario = usuario;
         IdentificadorEmprestimo = biblioteca.Emprestimos.Count + 1;
+        DataEmprestimo = dataEmprestimo;
     }
 
     public Livro Livro { get; }
     public Usuario Usuario { get; }
     public int IdentificadorEmprestimo { get; }
+    public string DataEmprestimo { get; }
+    public string DataDevolucao { get; private set; }
+
+    public void RegistrarDataDevolucao(string dataDevolucao)
+    {
+        DataDevolucao = dataDevolucao;
+    }
 
 }

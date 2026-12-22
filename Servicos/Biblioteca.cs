@@ -8,20 +8,23 @@ namespace SitemaBiblioteca.Servicos;
 internal class Biblioteca
 {
 
-    public List<Livro> Livros = new();
-    public List<Usuario> Usuarios = new();
-    public List<Emprestimo> Emprestimos = new();
-    public Dictionary<Usuario, Livro> LivroDoUsuario { get; } = new();
+    public List<Livro> LivrosDisponiveis { get; } =  new();
 
+    private List<Usuario> usuarios = new();
+
+    //Aqui foi usado o get. Seria amesma coisa de colocar dentro do get o return a lista original
+    public IReadOnlyList<Usuario> Usuarios => usuarios;
+    
+    public List<Emprestimo> Emprestimos { get; } = new();
 
     public void AdicionarUsuario(Usuario usuario)
     {
-        Usuarios.Add(usuario);
+        usuarios.Add(usuario);
     }
 
     public void CadastrarLivro(Livro livro)
     {
-        Livros.Add(livro);
+        LivrosDisponiveis.Add(livro);
     }
 
 }

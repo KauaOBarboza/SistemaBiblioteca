@@ -14,8 +14,11 @@ internal class Usuario
         Senha = senha;
         PossuiLivro = false;
         IdentificadorUsuario = biblioteca.Usuarios.Count + 1;
+        LivrosUsuario = new();
     }
 
+
+    public List<Livro> LivrosUsuario { get; set; }
     public string Nome { get; }
     public string Email { get; }
     public string Senha { get; }

@@ -27,6 +27,6 @@ internal static class MenuCadastro
         Cliente cliente = new(nome, email, senha, telefone, endereco, biblioteca);
         Autenticacao autenticacao = new();
         autenticacao.FazerCadastro(cliente, biblioteca);
-        
+
     }
 }
