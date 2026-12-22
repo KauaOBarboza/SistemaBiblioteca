@@ -8,7 +8,8 @@ namespace SitemaBiblioteca.Servicos;
 internal class Biblioteca
 {
 
-    public List<Livro> LivrosDisponiveis { get; } =  new();
+    private List<Livro> livros { get; } =  new();
+    public IReadOnlyList<Livro> Livros => livros;
 
     private List<Usuario> usuarios = new();
 
@@ -24,7 +25,7 @@ internal class Biblioteca
 
     public void CadastrarLivro(Livro livro)
     {
-        LivrosDisponiveis.Add(livro);
+        livros.Add(livro);
     }
 
 }

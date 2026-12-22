@@ -12,7 +12,6 @@ internal class Usuario
         Nome = nome;
         Email = email;
         Senha = senha;
-        PossuiLivro = false;
         IdentificadorUsuario = biblioteca.Usuarios.Count + 1;
         LivrosUsuario = new();
     }
@@ -23,5 +22,4 @@ internal class Usuario
     public string Email { get; }
     public string Senha { get; }
     public int IdentificadorUsuario { get; }
-    public bool PossuiLivro { get; set; }
 }

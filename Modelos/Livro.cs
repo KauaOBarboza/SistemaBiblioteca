@@ -16,7 +16,7 @@ internal class Livro
         AnoLancamento = anoLancamento;
         Editora = editora;
         Disponivel = true;
-        IdentificadorLivro = biblioteca.LivrosDisponiveis.Count + 1;
+        IdentificadorLivro = biblioteca.Livros.Count + 1;
 
     }
 
@@ -26,7 +26,7 @@ internal class Livro
     public int AnoLancamento { get; }
     public string Editora { get; }
     public bool Disponivel { get; private set; }
-    public int IdentificadorLivro { get; set; }
+    public int IdentificadorLivro { get; }
 
     public void EmprestarLivro()
     {
