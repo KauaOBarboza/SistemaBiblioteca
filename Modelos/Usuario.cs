@@ -13,13 +13,19 @@ internal class Usuario
         Email = email;
         Senha = senha;
         IdentificadorUsuario = biblioteca.Usuarios.Count + 1;
-        LivrosUsuario = new();
+        livrosUsuario = new();
     }
 
 
-    public List<Livro> LivrosUsuario { get; set; }
+    private List<Livro> livrosUsuario;
+    public IReadOnlyList<Livro> LivrosUsuario => livrosUsuario;
     public string Nome { get; }
     public string Email { get; }
     public string Senha { get; }
     public int IdentificadorUsuario { get; }
+
+    public void AdicionarLivroNaListaUsuario(Livro livro)
+    {
+        livrosUsuario.Add(livro);
+    }
 }

@@ -28,16 +28,16 @@ internal class Livro
     public bool Disponivel { get; private set; }
     public int IdentificadorLivro { get; }
 
-    public void EmprestarLivro()
+    public void EmprestarLivro(Usuario usuario)
     {
-        if(!Disponivel)
-        {
-            Console.WriteLine("Esse livro não esta disponivel no momento. Tente novamente mais tarde!");
-        }
-        else
+        if(Disponivel)
         {
             Disponivel = false;
             Console.WriteLine("O livro foi emprestado com sucesso. Boa leitura!");
+        }
+        else
+        {
+            Console.WriteLine("Esse livro não esta disponivel no momento. Tente novamente mais tarde!");
         } 
     }
 

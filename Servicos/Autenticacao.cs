@@ -31,6 +31,16 @@ internal class Autenticacao
                 if (usuario.Senha == senha)
                 {
                     Console.WriteLine("voce logou com sucesso");
+
+                    switch (usuario)
+                    {
+                        case Cliente:
+                            MenuCliente.Executar(biblioteca, usuario);
+                            break;
+                        case Admin:
+                            //menuAdm
+                            break;
+                    }
                     Thread.Sleep(4000);
                     MenuEntrada.Executar(biblioteca);
                 }
@@ -41,15 +51,9 @@ internal class Autenticacao
                     MenuEntrada.Executar(biblioteca);
                 }
             }
-            else if (usuario.Senha != senha)
+            else 
             {
-                Console.WriteLine("email e senha incorretos");
-                Thread.Sleep(4000);
-                MenuEntrada.Executar(biblioteca);
-            }
-            else
-            {
-                Console.WriteLine("email incorreto");
+                Console.WriteLine("email ou senha incorretos");
                 Thread.Sleep(4000);
                 MenuEntrada.Executar(biblioteca);
             }

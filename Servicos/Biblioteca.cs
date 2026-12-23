@@ -15,17 +15,39 @@ internal class Biblioteca
 
     //Aqui foi usado o get. Seria amesma coisa de colocar dentro do get o return a lista original
     public IReadOnlyList<Usuario> Usuarios => usuarios;
+
+    private List<Emprestimo> emprestimos = new();
+    public IReadOnlyList<Emprestimo> Emprestimos => emprestimos;
     
-    public List<Emprestimo> Emprestimos { get; } = new();
 
     public void AdicionarUsuario(Usuario usuario)
     {
         usuarios.Add(usuario);
     }
 
-    public void CadastrarLivro(Livro livro)
+    public void CadastrarLivro(Livro livro, Usuario usuario)
     {
-        livros.Add(livro);
+        switch (usuario)
+        {
+            case Admin:
+                livros.Add(livro);
+                break;
+            case Cliente:
+                Console.WriteLine("Cliente não é permitido cadastrar livros!!");
+                break;
+            default:
+                Console.WriteLine("Insira algo valido");
+                break;
+        }
+        
+    }
+
+    public void RegistrarEmprestimo(Livro livro, Usuario usuario)
+    {
+
+        //livro.EmprestarLivro(usuario);
+        //usuario.AdicionarLivroNaListaUsuario(livro);
+        //Emprestimo e = new()
     }
 
 }
