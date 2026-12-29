@@ -1,4 +1,5 @@
-﻿using SitemaBiblioteca.Servicos;
+﻿using SitemaBiblioteca.Modelos;
+using SitemaBiblioteca.Servicos;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -7,7 +8,7 @@ namespace SitemaBiblioteca.Menus;
 
 internal static class MenuConsultarCatalogo
 {
-    public static void Executar(Biblioteca biblioteca)
+    public static void Executar(Biblioteca biblioteca, Usuario usuario)
     {
         Console.Clear();
         Console.WriteLine("------------------------------");
@@ -28,7 +29,10 @@ internal static class MenuConsultarCatalogo
                 Console.WriteLine($"Ano Lançamento: {livro.AnoLancamento}");
                 Console.WriteLine($"Editora: {livro.Editora}");
                 Console.WriteLine($"Id do Livro: {livro.IdentificadorLivro}");
+
             }
         }
+        Console.ReadLine();
+        MenuCliente.Executar(biblioteca, usuario);
     }
 }

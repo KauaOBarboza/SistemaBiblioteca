@@ -15,22 +15,32 @@ internal static class MenuEmprestimoLivro
         Console.WriteLine("Emprestimos de livros");
         Console.WriteLine("---------------------\n");
         Console.WriteLine("Digite o Id do livro que deseja ler:");
+        int id = 0;
+        Livro l = null;
         int resposta = int.Parse(Console.ReadLine()!);
 
         foreach(var livro in biblioteca.Livros)
         {
             if(resposta == livro.IdentificadorLivro)
             {
-                //livro.EmprestarLivro(usuario);
-                //usuario.LivrosUsuario.Add(livro);
-                //Emprestimo e = new(livro, usuario, biblioteca);
-                //biblioteca.RegistrarEmprestimo(e);
-                //break;
+                id = resposta;
+                l = livro;
             }
             else
             {
-                Console.WriteLine("Insira um ID valido");
+                continue;
             }
         }
+        if(resposta == id)
+        {
+            biblioteca.RegistrarEmprestimo(l, usuario, biblioteca);
+        }
+        else
+        {
+            Console.WriteLine("ID invalido, Esse livro não esta no catalogo. ");
+        }
+        Console.WriteLine("Pressione Enter para continuar!");
+        Console.ReadLine();
+        MenuCliente.Executar(biblioteca, usuario);
     }
 }

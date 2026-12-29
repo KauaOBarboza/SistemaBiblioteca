@@ -42,12 +42,25 @@ internal class Biblioteca
         
     }
 
-    public void RegistrarEmprestimo(Livro livro, Usuario usuario)
+    public void RegistrarEmprestimo(Livro livro, Usuario usuario, Biblioteca biblioteca)
     {
+        if (livro.Disponivel)
+        {
+            livro.EmprestarLivro(usuario);
+            usuario.AdicionarLivroNaListaUsuario(livro);
+            Emprestimo e = new(livro, usuario, biblioteca);
+            emprestimos.Add(e);
+            Console.WriteLine("Emprestimo feito com sucesso, Boa leitura!");
+            Console.WriteLine(e.Livro.Nome);
+            Console.WriteLine(e.Usuario.Nome);
+            Console.WriteLine(e.IdentificadorEmprestimo);
+        }
+        else
+        {
+            Console.WriteLine("Livro esta indisponivel no momento.\n");
+        }
 
-        //livro.EmprestarLivro(usuario);
-        //usuario.AdicionarLivroNaListaUsuario(livro);
-        //Emprestimo e = new()
+        
     }
 
 }

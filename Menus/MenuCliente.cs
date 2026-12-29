@@ -22,7 +22,7 @@ internal static class MenuCliente
         switch (resposta)
         {
             case "1":
-                MenuConsultarCatalogo.Executar(biblioteca);
+                MenuConsultarCatalogo.Executar(biblioteca, usuario);
                 break;
             case "2":
                 MenuEmprestimoLivro.Executar(biblioteca, usuario);

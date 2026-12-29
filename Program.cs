@@ -3,19 +3,25 @@ using SitemaBiblioteca.Menus;
 using SitemaBiblioteca.Servicos;
 
 Biblioteca biblioteca = new();
-//MenuEntrada.Executar(biblioteca);
+
+biblioteca.CadastrarLivro(new Livro("Pequeno Principe", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
+    new Admin("rdc", "fdc", "fd", biblioteca));
+biblioteca.CadastrarLivro(new Livro("The witcher", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
+    new Admin("rdc", "fdc", "fd", biblioteca));
+biblioteca.CadastrarLivro(new Livro("Diario de um banana", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
+    new Admin("rdc", "fdc", "fd", biblioteca));
+biblioteca.CadastrarLivro(new Livro("Autentic Games", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
+    new Admin("rdc", "fdc", "fd", biblioteca));
+
+
+Cliente c = new Cliente("kaua", "kaua", "081102", "gbhnj", "ftgyh", biblioteca);
+biblioteca.AdicionarUsuario(c);
+
+MenuCliente.Executar(biblioteca, c);
 
 //Livro l1 = new Livro("Harry Potter", "dchj", "hds", 2026, "bsdubdsb", biblioteca);
 //biblioteca.CadastrarLivro(l1, new Admin("rdc", "fdc", "fd", biblioteca));
 
-//biblioteca.CadastrarLivro(new Livro("Pequeno Principe", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
-//    new Admin("rdc", "fdc", "fd", biblioteca));
-//biblioteca.CadastrarLivro(new Livro("The witcher", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
-//    new Admin("rdc", "fdc", "fd", biblioteca));
-//biblioteca.CadastrarLivro(new Livro("Diario de um banana", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
-//    new Admin("rdc", "fdc", "fd", biblioteca));
-//biblioteca.CadastrarLivro(new Livro("Autentic Games", "dchj", "hds", 2026, "bsdubdsb", biblioteca),
-//    new Admin("rdc", "fdc", "fd", biblioteca));
 
 //Cliente c2 = new("Jorge", "email@gmail.com", "123", "11 1234-567", "Rua ficticia 123", biblioteca);
 //MenuCliente.Executar(biblioteca, c2);

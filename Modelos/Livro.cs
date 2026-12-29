@@ -30,28 +30,11 @@ internal class Livro
 
     public void EmprestarLivro(Usuario usuario)
     {
-        if(Disponivel)
-        {
-            Disponivel = false;
-            Console.WriteLine("O livro foi emprestado com sucesso. Boa leitura!");
-        }
-        else
-        {
-            Console.WriteLine("Esse livro não esta disponivel no momento. Tente novamente mais tarde!");
-        } 
+        Disponivel = false;
     }
 
     public void DevolverLivro()
     {
-        if(Disponivel)
-        {
-            Console.WriteLine("O livro já estava conosco, não será possivel devolver!");
-
-        }
-        else
-        {
-            Disponivel = true;
-            Console.WriteLine("O livro foi devolvido com sucesso. Muito Obrigado!");
-        }
+        Disponivel = true;
     }
 }
