@@ -1,7 +1,4 @@
 ﻿using SitemaBiblioteca.Servicos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SitemaBiblioteca.Modelos;
 
@@ -28,7 +25,7 @@ internal class Livro
     public bool Disponivel { get; private set; }
     public int IdentificadorLivro { get; }
 
-    public void EmprestarLivro(Usuario usuario)
+    public void EmprestarLivro()
     {
         Disponivel = false;
     }

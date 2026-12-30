@@ -1,7 +1,4 @@
 ﻿using SitemaBiblioteca.Servicos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SitemaBiblioteca.Modelos;
 
@@ -19,13 +16,23 @@ internal class Usuario
 
     private List<Livro> livrosUsuario;
     public IReadOnlyList<Livro> LivrosUsuario => livrosUsuario;
+
+    private List<Emprestimo> emprestimos = new();
+    public IReadOnlyList<Emprestimo> Emprestimos => emprestimos;
+
     public string Nome { get; }
     public string Email { get; }
     public string Senha { get; }
     public int IdentificadorUsuario { get; }
 
-    public void AdicionarLivroNaListaUsuario(Livro livro)
+    public void AdicionarLivroNaListaUsuario(Livro livro, Emprestimo emprestimo)
     {
         livrosUsuario.Add(livro);
+        emprestimos.Add(emprestimo);
+    }
+
+    public void RemoverLivroNaListaUsuario(Livro livro)
+    {
+        livrosUsuario.Remove(livro);
     }
 }

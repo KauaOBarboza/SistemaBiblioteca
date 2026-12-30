@@ -1,8 +1,5 @@
 ﻿using SitemaBiblioteca.Modelos;
 using SitemaBiblioteca.Servicos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SitemaBiblioteca.Menus;
 
@@ -17,6 +14,8 @@ internal static class MenuCliente
         Console.WriteLine("1-Consultar Catalogo");
         Console.WriteLine("2-Fazer emprestimo de um Livro");
         Console.WriteLine("3-Devolver Livro");
+        Console.WriteLine("4-Consultar sua lista de livros");
+        Console.WriteLine("5-Consultar seus emprestimos");
         string resposta = Console.ReadLine()!;
 
         switch (resposta)
@@ -25,10 +24,16 @@ internal static class MenuCliente
                 MenuConsultarCatalogo.Executar(biblioteca, usuario);
                 break;
             case "2":
-                MenuEmprestimoLivro.Executar(biblioteca, usuario);
+                MenuFazerEmprestimoLivro.Executar(biblioteca, usuario);
                 break;
             case "3":
-                //MenuDevolver
+                MenuDevolverLivro.Executar(biblioteca, usuario);
+                break;
+            case "4":
+                MenuExibirLivrosUsuario.Executar(usuario, biblioteca);
+                break;
+            case "5":
+                //MenuEmprestimos
                 break;
             default:
                 Console.WriteLine("Insira uma opção valida");

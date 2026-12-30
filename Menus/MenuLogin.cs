@@ -1,7 +1,4 @@
 ﻿using SitemaBiblioteca.Servicos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace SitemaBiblioteca.Menus;
 

@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using SitemaBiblioteca.Enums;
 using SitemaBiblioteca.Modelos;
 
 namespace SitemaBiblioteca.Servicos;
@@ -42,25 +40,85 @@ internal class Biblioteca
         
     }
 
-    public void RegistrarEmprestimo(Livro livro, Usuario usuario, Biblioteca biblioteca)
+    public ResultadoEmprestimo RegistrarEmprestimo(Usuario usuario, int resposta, Biblioteca biblioteca)
     {
-        if (livro.Disponivel)
+        Livro livro = null;
+        int Id = 0;
+        foreach(var l in Livros)
         {
-            livro.EmprestarLivro(usuario);
-            usuario.AdicionarLivroNaListaUsuario(livro);
-            Emprestimo e = new(livro, usuario, biblioteca);
-            emprestimos.Add(e);
-            Console.WriteLine("Emprestimo feito com sucesso, Boa leitura!");
-            Console.WriteLine(e.Livro.Nome);
-            Console.WriteLine(e.Usuario.Nome);
-            Console.WriteLine(e.IdentificadorEmprestimo);
-        }
-        else
-        {
-            Console.WriteLine("Livro esta indisponivel no momento.\n");
+            if(l.IdentificadorLivro == resposta)
+            {
+                livro = l;
+                Id = resposta;
+            }
+            else
+            {
+                continue;
+            }
         }
 
-        
+
+        if(Id == resposta)
+        {
+            if (usuario.LivrosUsuario.Contains(livro))
+            {
+                return ResultadoEmprestimo.UsuarioJaPossui;
+            }
+
+            livro.EmprestarLivro();
+            Emprestimo emprestimo = new(livro, usuario, biblioteca);
+            emprestimos.Add(emprestimo);
+            usuario.AdicionarLivroNaListaUsuario(livro, emprestimo);
+            return ResultadoEmprestimo.Sucesso;
+        }
+
+        return ResultadoEmprestimo.LivroNaoEncontrado;
+
     }
 
+    public ResultadoDevolucao RegistrarDevolucao(Usuario usuario, int resposta)
+    {
+        Livro livro = null;
+        int Id = 0;
+        foreach(var l in usuario.LivrosUsuario)
+        {
+            if(resposta == l.IdentificadorLivro)
+            {
+                livro = l;
+                Id = resposta;
+            }
+            else
+            {
+                continue;
+            }
+        }
+
+        if(Id == resposta)
+        {
+            foreach(var e in Emprestimos)
+            {
+                if(e.Livro == livro)
+                {
+                    livro.DevolverLivro();
+                    usuario.RemoverLivroNaListaUsuario(livro);
+                    e.RegistrarDataDevolucao();
+                    return ResultadoDevolucao.Sucesso;
+                }
+            }
+        }
+
+        return ResultadoDevolucao.LivroNaoEncontrado;
+
+    }
+
+    //public void ExibirEmprestimos(Usuario usuario)
+    //{
+    //    foreach(var e in usuario.Emprestimos)
+    //    {
+    //        if (e.Ativo)
+    //        {
+    //            //tranmito ativo
+    //        }
+    //    }
+    //}
 }
