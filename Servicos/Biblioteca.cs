@@ -111,13 +111,18 @@ internal class Biblioteca
 
     }
 
-    //public void ExibirEmprestimos(Usuario usuario)
+
+    //public ResultadoExibirEmprestimo ExibirEmprestimos(Usuario usuario)
     //{
-    //    foreach(var e in usuario.Emprestimos)
+    //    if(usuario.Emprestimos.Count == 0)
     //    {
-    //        if (e.Ativo)
+    //        return ResultadoExibirEmprestimo.UsuarioNaoPossuiEmprestimo;
+    //    }
+    //    else
+    //    {
+    //        foreach(var e in usuario.Emprestimos)
     //        {
-    //            //tranmito ativo
+    //            if(e)
     //        }
     //    }
     //}

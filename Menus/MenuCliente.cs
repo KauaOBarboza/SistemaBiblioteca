@@ -33,7 +33,7 @@ internal static class MenuCliente
                 MenuExibirLivrosUsuario.Executar(usuario, biblioteca);
                 break;
             case "5":
-                //MenuEmprestimos
+                //MenuExibirEmprestimos.Executar(biblioteca, usuario);
                 break;
             default:
                 Console.WriteLine("Insira uma opção valida");
